@@ -1,46 +1,55 @@
-# AgentFlow Wiki
+# AgentFlow
 
-**最終更新: 2026-02-17**
+**Visual Organization Designer for OpenClaw Multi-Agent Systems**
 
-## 🎯 プロジェクト概要
+AgentFlow is an open-source, browser-based tool for designing and managing multi-agent organizations on OpenClaw.
 
-**AgentFlow** = OpenClawマルチエージェント設計のGUI + SaaS
+## Quick Links
 
-> 「このDiscordサーバーのマルチエージェント体制を、誰でも設計・デプロイできるツール」— ナツ
+- [Live Demo](https://frexida.github.io/agentflow/editor/)
+- [GitHub Repository](https://github.com/Frexida/agentflow)
+- [Architecture](Architecture)
+- [Feature Requirements](Feature-Requirements)
+- [Roadmap](Roadmap)
+- [Business Model](Business-Model)
 
-## 📊 現在のステータス
+## What is AgentFlow?
 
-| 項目 | 状態 |
-|------|------|
-| **Phase** | Phase 3（SaaS化）開始 |
-| **デプロイ** | https://frexida.github.io/agentflow/ |
-| **リポ** | https://github.com/Frexida/agentflow |
-| **Project** | https://github.com/orgs/Frexida/projects/7 |
+AgentFlow provides a visual interface for:
 
-## 🏃 3ヶ月戦争計画
+1. **Designing** multi-agent team structures with drag-and-drop
+2. **Exporting** OpenClaw-compatible configurations
+3. **Monitoring** live agent status and communication (self-hosted version)
 
-| 月 | 目標 |
-|----|------|
-| **Month 1** | MVP完成、初回リリース、セルフホスト版 |
-| **Month 2** | ProductHunt/HN ローンチ、初期売上 |
-| **Month 3** | 有料版$50-200、企業10社獲得 |
+## Target Users
 
-## 👥 チーム構成
+- OpenClaw users managing 3+ agents
+- Teams building multi-agent AI systems
+- Developers who prefer visual tools over config file editing
 
-| メンバー | 役割 |
-|----------|------|
-| **ナツ** | CEO・最終責任者・経営判断 |
-| **leith18** | 経営サポート・マーケティング |
-| **鬼畜** | PM・進捗管理・コードレビュー |
-| **nix** | 開発・実装 |
-| **アライ** | 調査・分析 |
-| **倫理アンチ** | 戦略・リスク管理 |
+## Key Features
 
-## 📚 Wiki ページ一覧
+| Feature | GitHub Pages | Self-Hosted |
+|---------|--------------|-------------|
+| Visual org design | ✅ | ✅ |
+| Config export | ✅ | ✅ |
+| Template library | ✅ | ✅ |
+| Live agent status | ❌ | ✅ |
+| Message monitoring | ❌ | ✅ |
+| Real-time updates | ❌ | ✅ |
 
-- [[Vision]] — ビジョン、SaaS化決定の経緯
-- [[Team]] — チーム詳細、指揮系統
-- [[Phase-History]] — Phase 1-2完了内容
-- [[Technical]] — 技術スタック、デプロイ方法
-- [[Strategy]] — 競合分析、市場ギャップ
-- [[Decisions]] — 重要な意思決定の記録
+## Getting Started
+
+### Try Online
+Visit [frexida.github.io/agentflow/editor/](https://frexida.github.io/agentflow/editor/)
+
+### Self-Host with Docker
+```bash
+git clone https://github.com/Frexida/agentflow.git
+cd agentflow
+docker compose up -d
+```
+
+## License
+
+MIT License - See [LICENSE](https://github.com/Frexida/agentflow/blob/main/LICENSE)
