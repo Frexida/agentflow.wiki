@@ -7,15 +7,44 @@ v2 is a complete rewrite using Svelte Flow + Astro to address v1's limitations:
 - Custom implementations for 4-port nodes and smart routing
 - No dashboard or management screens
 
-## Tech Stack
+## Tech Stack (Final - 2026-02-18)
 
 | Category | Technology | Reason |
 |----------|------------|--------|
-| **Framework** | Astro + Svelte | Static deploy, Svelte integration |
-| **Canvas** | Svelte Flow | 4-port nodes, smart routing, minimap built-in |
-| **State** | nanostores | Astro recommended, lightweight |
-| **Styling** | Tailwind CSS | Utility-first, v1 continuity |
-| **UI Components** | Melt UI / Skeleton | Svelte native, accessible |
+| **Framework** | **SvelteKit** | Full-stack, API routes, SSR, npm install complete |
+| **Canvas** | **Svelte Flow** (@xyflow/svelte) | 4-port nodes, smart routing, minimap built-in |
+| **Database** | **better-sqlite3** | No external DB needed, file-based, npm install complete |
+| **Styling** | **Tailwind CSS** | Utility-first, v1 continuity |
+| **State** | Svelte stores | Built-in, no extra dependency |
+
+### Why SvelteKit over Astro?
+
+- **Server-side needed**: Gateway token management, WebSocket proxy, auth
+- **npm install complete**: `npm install && npm start` for self-host
+- **SaaS ready**: Can deploy to Vercel or self-host
+- **No static limitation**: Full-stack capabilities
+
+### Deployment Options
+
+```bash
+# Self-host (npm complete)
+npm install
+npm run build
+npm start
+
+# SaaS
+vercel deploy
+# or
+docker run agentflow
+```
+
+### Data Storage
+
+```
+~/.agentflow/
+  data.db        # SQLite (orgs, settings, history)
+  config.json    # Gateway connection
+```
 
 ## Directory Structure
 
