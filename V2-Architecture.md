@@ -7,44 +7,50 @@ v2 is a complete rewrite using Svelte Flow + Astro to address v1's limitations:
 - Custom implementations for 4-port nodes and smart routing
 - No dashboard or management screens
 
-## Tech Stack (Final - 2026-02-18)
+## Tech Stack (Final - 2026-02-18 07:54 UTC)
 
 | Category | Technology | Reason |
 |----------|------------|--------|
-| **Framework** | **SvelteKit** | Full-stack, API routes, SSR, npm install complete |
-| **Canvas** | **Svelte Flow** (@xyflow/svelte) | 4-port nodes, smart routing, minimap built-in |
-| **Database** | **better-sqlite3** | No external DB needed, file-based, npm install complete |
-| **Styling** | **Tailwind CSS** | Utility-first, v1 continuity |
-| **State** | Svelte stores | Built-in, no extra dependency |
+| **Framework** | **Next.js** | Full-stack, API routes, SSR, massive ecosystem |
+| **Canvas** | **React Flow** (@xyflow/react) | 4-port nodes, smart routing, 1M+ weekly downloads |
+| **Database** | **SQLite** (self-host) / **Vercel Postgres** (SaaS) | Flexible deployment |
+| **Styling** | **Tailwind CSS** | Utility-first |
+| **State** | Zustand / React Context | Lightweight, React-native |
 
-### Why SvelteKit over Astro?
+### Why Next.js + React Flow?
 
-- **Server-side needed**: Gateway token management, WebSocket proxy, auth
-- **npm install complete**: `npm install && npm start` for self-host
-- **SaaS ready**: Can deploy to Vercel or self-host
-- **No static limitation**: Full-stack capabilities
+- **Information abundance**: React Flow has 1M+ weekly downloads, massive StackOverflow coverage
+- **Team experience**: ナツ has React experience → can review/guide
+- **Ecosystem**: Vercel deployment, SaaS-ready out of the box
+- **Risk reduction**: All concerns raised by 倫理アンチ are addressed
+- **v1 code is thrown away anyway**: 4000-line single file has no reuse value
 
 ### Deployment Options
 
 ```bash
-# Self-host (npm complete)
-npm install
+# Development
+npm run dev
+
+# Production (Vercel)
+vercel deploy
+
+# Self-host
 npm run build
 npm start
-
-# SaaS
-vercel deploy
-# or
-docker run agentflow
 ```
 
 ### Data Storage
 
+**Self-host mode:**
 ```
 ~/.agentflow/
   data.db        # SQLite (orgs, settings, history)
   config.json    # Gateway connection
 ```
+
+**SaaS mode:**
+- Vercel Postgres or Supabase
+- Multi-tenant ready
 
 ## Directory Structure
 
